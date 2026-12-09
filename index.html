@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grads Foundry</title>
+<meta name="description" content="Grads Foundry: build, ship and run a real cloud-native system, from Git to AWS, the way engineering teams work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident, professional landing page for graduates
+   IDEA a metro map of the journey: one bold line, stations for each week, incidents marked, a dashed line to what is next
+   PICTURE the route across the first screen, stations with week names and their incident, extension in amber to agentic
+   COLOUR white ground, ink #0e1116, line sky blue #0ea5e9, buttons deep sky #0369a1, bands pale sky, incident red, next amber
+   TYPE Figtree 800 for display, Figtree for text
+   LAYOUT laptop: nav, headline across the top, route full width beneath, calls to action; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#eef0f4);--mute:light-dark(#4a5260,#a8b0bd);--line:light-dark(#e3e6eb,#262b33);--soft:light-dark(#f3f6fb,#151a21);--blue:light-dark(#0ea5e9,#38bdf8);--deep:light-dark(#0369a1,#7dd3fc);--sky:light-dark(#e0f2fe,#0c2233);--red:#e6261f;--amber:#ffb400;--green:light-dark(#00a05a,#2bc27f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;max-width:15ch;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.06;max-width:22ch;text-wrap:balance}
+h3{font-size:20px;line-height:1.2}
+p{margin:0;max-width:62ch}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:18px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
+.btn.go{background:var(--deep);color:light-dark(#fff,#04121c)}
+.btn.go:hover{filter:brightness(1.08)}
+.btn.ghost{border:2px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.feedback{margin-top:22px;color:var(--mute);font-size:16px}
+.feedback a{color:var(--deep);font-weight:700}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.route{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:5.56%;right:16.67%;top:94px;height:10px;border-radius:5px;background:var(--blue)}
+.route::after{content:"";position:absolute;left:83.33%;right:5.56%;top:96px;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 18px,transparent 18px 30px)}
+.st{position:relative;display:grid;grid-template-rows:84px 40px auto;justify-items:center;text-align:center;padding:0 4px}
+.st .wk{align-self:end;font-weight:800;font-size:14px;color:var(--mute);padding-bottom:8px}
+.st .dot{width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--blue);align-self:center;z-index:1}
+.st.next .dot{border-color:var(--amber)}
+.st.end .dot{width:38px;height:38px;border-width:8px}
+.st .nm{font-weight:800;font-size:15px;line-height:1.25;margin-top:10px}
+.st .inc{display:inline-flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:13px;line-height:1.3;color:var(--mute);text-align:left}
+.st .inc::before{content:"";flex:none;width:10px;height:10px;margin-top:3px;border-radius:2px;background:var(--red)}
+.st.next .inc::before{background:var(--amber);border-radius:50%}
+.key{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:22px;height:8px;border-radius:4px;background:var(--blue)}
+.key i.n{background:repeating-linear-gradient(90deg,var(--amber) 0 7px,transparent 7px 11px)}
+.key i.r{width:10px;height:10px;border-radius:2px;background:var(--red)}
+@media(max-width:900px){
+.route{grid-template-columns:1fr;gap:0;margin-top:36px}
+.route::before{left:15px;right:auto;top:20px;bottom:calc(11.1% + 10px);width:10px;height:auto}
+.route::after{left:17px;right:auto;top:auto;bottom:24px;height:calc(11.1% - 10px);width:6px;background:repeating-linear-gradient(180deg,var(--amber) 0 14px,transparent 14px 24px)}
+.st{grid-template-rows:none;grid-template-columns:40px minmax(0,1fr);justify-items:start;text-align:left;column-gap:14px;padding:10px 0;align-items:start}
+.st .dot{grid-row:1/4;grid-column:1;margin-top:2px}
+.st .wk{grid-column:2;padding:0;align-self:start}
+.st .nm{grid-column:2;margin-top:0}
+.st .inc{grid-column:2;margin-top:4px}
+}
+.alt{background:var(--sky)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:36px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:32px}
+.promise{margin-top:20px;background:var(--bg);border-radius:16px;padding:26px;border-left:6px solid var(--deep)}
+.promise h3{margin-bottom:10px}
+.promise p{color:var(--mute);max-width:80ch}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px}
+.panel h3{margin-bottom:10px}
+.panel p{color:var(--mute)}
+.panel.big{border:2px solid var(--blue)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--sky);color:var(--deep);margin-bottom:12px}
+.tag.am{background:color-mix(in srgb,var(--amber) 22%,transparent);color:light-dark(#7a5200,var(--amber))}
+.how{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.how li{border-top:4px solid var(--blue);padding-top:16px}
+.how li:nth-child(3){border-color:var(--red)}
+.how li:nth-child(4){border-color:var(--green)}
+.how h3{margin-bottom:8px}
+.how p{color:var(--mute);font-size:16px}
+.sys{width:100%;height:auto;display:block}
+.sys text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.sys .small{font-size:12px;fill:var(--mute);font-weight:400}
+.sys .box{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 25%,transparent);stroke-width:1.2}
+.sys .cloud{fill:light-dark(#fbfcfd,#141b22);stroke:light-dark(#232f3e,#aab7c4);stroke-width:1.5}
+.sys .cloudt{font-weight:800;font-size:15px;fill:light-dark(#232f3e,#dfe6ec)}
+.sys .pipe{fill:color-mix(in srgb,var(--sky) 55%,var(--bg));stroke:var(--deep);stroke-width:1.2;stroke-dasharray:6 5}
+.sys .key{font-size:12px;font-weight:500;fill:var(--mute)}
+.sys .edge{stroke:var(--mute);stroke-width:2;fill:none;marker-end:url(#arr)}
+.oss{color:var(--mute);margin-top:22px;max-width:60ch}
+.oss b{color:var(--ink)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stack span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;background:var(--bg)}
+.agent{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 8%,var(--bg))}
+.chat{display:grid;gap:10px;font-size:15px}
+.msg{padding:10px 14px;border-radius:14px;max-width:90%;line-height:1.4}
+.msg.c{background:var(--soft);justify-self:start}
+.msg.a{background:var(--deep);color:light-dark(#fff,#04121c);justify-self:end}
+.msg.t{justify-self:end;font-size:13px;color:var(--mute);background:none;padding:0 4px}
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:36px 0 0;padding:0;counter-reset:n}
+.start li{list-style:none;counter-increment:n}
+.start li::before{content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:14px}
+.start p{color:var(--mute)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center}
+footer .brand{color:var(--ink);font-size:16px}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.agent{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.why,.how,.start{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(prefers-reduced-motion:no-preference){.st .dot{transition:transform .2s}.st:hover .dot{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Grads Foundry</a>
+    <div class="links"><a href="#why">Why Grads Foundry</a><a href="#journey">The journey</a><a href="#how">How it works</a><a href="#build">What you build</a><a href="#next">What's next</a></div>
+    <a class="btn go" href="#start">Start</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <h1>Build it, ship it, run it in production.</h1>
+    <p class="lead">Grads Foundry gives graduates the experience the job asks for: you build and run a complete cloud-native system, the way engineering teams work every day. Every change you make is checked, and everything you build is yours to show.</p>
+    <div class="ctas">
+      <a class="btn go" href="#start">Start the journey</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+
+    <ol class="route" id="journey" aria-label="The journey, week by week">
+      <li class="st"><span class="wk">Week 1</span><span class="dot"></span><span class="nm">Git and GitHub</span><span class="inc">Your repo, your first pull requests</span></li>
+      <li class="st"><span class="wk">Week 2</span><span class="dot"></span><span class="nm">Your first service</span><span class="inc">The service won't start</span></li>
+      <li class="st"><span class="wk">Week 3</span><span class="dot"></span><span class="nm">Orders and payments</span><span class="inc">A customer found a bug</span></li>
+      <li class="st"><span class="wk">Week 4</span><span class="dot"></span><span class="nm">Containers</span><span class="inc">Nobody can pay</span></li>
+      <li class="st"><span class="wk">Week 5</span><span class="dot"></span><span class="nm">CI/CD</span><span class="inc">Green tests, broken image</span></li>
+      <li class="st"><span class="wk">Week 6</span><span class="dot"></span><span class="nm">Observability</span><span class="inc">An outage, caught by an alert</span></li>
+      <li class="st"><span class="wk">Week 7</span><span class="dot"></span><span class="nm">Security</span><span class="inc">An access bug, found before launch</span></li>
+      <li class="st"><span class="wk">Week 8</span><span class="dot"></span><span class="nm">Cloud: networking and AWS</span><span class="inc">Orders can't reach payments</span></li>
+      <li class="st next end"><span class="wk">Coming</span><span class="dot"></span><span class="nm">Agentic engineering</span><span class="inc">AI agents in your system</span></li>
+    </ol>
+    <div class="key"><span><i></i>Eight weeks</span><span><i class="n"></i>Coming soon</span><span><i class="r"></i>The incident you handle that week</span></div>
+  </div>
+</header>
+
+<section class="band alt" id="why">
+  <div class="wrap">
+    <h2>You have the degree. Now everyone says AI writes the code.</h2>
+    <p class="lead">You are about to graduate, and the advice is loud and confusing. AI writes code faster than people, so is there any point learning it? Jobs for freshers ask for one to two years of experience. It is fair to wonder where you fit, and what to do next.</p>
+    <p class="lead"><b>Don't compete with AI at writing code. Learn what it can't own: the system.</b></p>
+    <div class="why">
+      <div class="panel">
+        <span class="tag">AI and you</span>
+        <h3>AI writes code. Engineers own systems.</h3>
+        <p>AI can hand you a function in seconds. Someone still decides what to build, how the services fit together, whether a change is safe to ship, and what to do when payments fail at 2 a.m. That takes judgement, and judgement comes from understanding how the whole system works.</p>
+      </div>
+      <div class="panel">
+        <span class="tag">Skills and capability</span>
+        <h3>Skills are easy to find. Capability is what teams hire.</h3>
+        <p>Cracking an egg, measuring flour and setting a timer are skills. Baking a wedding cake from scratch, under time pressure, is a capability. Most learning teaches the eggs, one tool at a time. Here you bake the cake: build, ship, monitor, break, fix, release.</p>
+      </div>
+      <div class="panel">
+        <span class="tag">Foundations</span>
+        <h3>Foundations outlast every tool.</h3>
+        <p>Languages, frameworks and AI models change every year. Version control, APIs, databases, networks, containers, pipelines, observability and security do not. You learn them by building one system where they all connect, so you can learn whatever comes next.</p>
+      </div>
+      <div class="panel">
+        <span class="tag">Working with AI</span>
+        <h3>Use AI as a teammate, not a rival.</h3>
+        <p>Teams use AI every day, to write, explain and debug faster. You will too. What you bring is what AI can't: weighing trade-offs, making decisions, and owning the result. That is the engineer teams need now.</p>
+      </div>
+    </div>
+    <div class="promise">
+      <h3>What we promise, honestly</h3>
+      <p>We don't promise you a job. Nobody honest can. We promise that you will understand how a real system is built, shipped, run and fixed, and that you will have the work to prove it: your own repo, every change in it, and the incidents you solved. Getting through the door is the hardest part. We prepare you for it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>You work the way an engineering team works.</h2>
+    <ol class="how">
+      <li><h3>Your own repo</h3><p>You build everything in <b>cloud-native-grocery-shop</b>, in your own GitHub account. It is public: your work, with its full history, for anyone to see.</p></li>
+      <li><h3>A pull request for every change</h3><p>The engineering handbook gives you each change as a task, with its branch. You work in small steps, never straight on <b>main</b>.</p></li>
+      <li><h3>Things break, on purpose</h3><p>Every week brings an incident: a service that won't start, a payment outage, a security bug found before launch. You find the cause in logs and metrics, fix it, and write it up.</p></li>
+      <li><h3>Checked automatically</h3><p>A grader checks every pull request: your change must work, and everything before it must still work. When it does, you merge.</p></li>
+    </ol>
+    <div class="two">
+      <p class="lead" style="margin:0">Self-paced, about 12 hours a week, on your own laptop, with the tools engineers use at work.</p>
+      <p class="lead" style="margin:0">At the end you have a working system, a history of reviewed changes, and incident notes. That is your answer to "Tell me about something you have built."</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="build">
+  <div class="wrap">
+    <h2>What you build: an online grocery shop, cloud native, live on AWS.</h2>
+    <div class="two">
+      <div>
+        <p class="lead" style="margin-top:0">Customers browse products, sign in and place orders. Orders charges each one through a payments service, stores it in PostgreSQL, and the whole system runs in containers, built and shipped by your own CI/CD pipeline, watched by dashboards and alerts, and deployed to AWS with Terraform.</p>
+        <div class="stack" aria-label="Tools you use">
+          <span>Git and GitHub</span><span>Python</span><span>FastAPI</span><span>uv</span><span>pytest</span><span>PostgreSQL</span><span>Docker</span><span>Docker Compose</span><span>GitHub Actions</span><span>Container registry</span><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Keycloak</span><span>OAuth 2.0 and OpenID Connect</span><span>nginx</span><span>DNS and TLS</span><span>JWT and short-lived credentials</span><span>Terraform</span><span>AWS</span>
+        </div>
+        <p class="oss"><b>Real open-source projects, not toy examples.</b> Almost everything you use is open source, the same software companies run in production. Several come from the Cloud Native Computing Foundation (CNCF), such as Prometheus for metrics and Keycloak for sign-in. Your services prove who they are with short-lived tokens, never stored keys. You run them yourself, read their official docs, and see how they fit together.</p>
+      </div>
+      <svg class="sys" viewBox="0 0 660 476" role="img" aria-label="The shop on AWS, deployed with Terraform: customers reach the web shop, which signs them in through Keycloak and calls orders; orders calls payments and stores orders in PostgreSQL; observability watches every service. A pipeline from the repo through GitHub Actions and a registry delivers it.">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+        <rect class="pipe" x="180" y="4" width="478" height="66" rx="14"/><rect class="cloud" x="160" y="92" width="490" height="340" rx="14"/>
+        <text class="cloudt" x="182" y="122">AWS Cloud</text><text class="small" x="266" y="122">deployed with Terraform</text>
+        <g id="boxes"></g>
+        <path class="edge" d="M320 37H341"/><path class="edge" d="M485 37H506"/><path class="edge" d="M580 62V88"/>
+        <path class="edge" d="M130 170H186"/><path class="edge" d="M390 170H416"/><path class="edge" d="M290 200V236"/><path class="edge" d="M390 270H416"/><path class="edge" d="M290 300V336"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap">
+    <h2>Next: agentic engineering.</h2>
+    <p class="lead">The journey grows with the industry. Once your shop runs on AWS, the next step is the one teams are taking now.</p>
+    <div class="panel agent">
+      <div>
+        <span class="tag am">Coming soon</span>
+        <h3>Agentic engineering</h3>
+        <p>AI agents are becoming part of the systems teams build and run. Next, you add one to yours: an assistant that helps customers by calling the shop's own APIs, with the same discipline as every other service. It is tested, shipped by CI/CD, watched in Grafana, and allowed to do only what its identity permits.</p>
+      </div>
+      <div class="chat" aria-label="Example of a shop assistant conversation">
+        <div class="msg c">Where is my order from yesterday?</div>
+        <div class="msg t">calls GET /orders, as the signed-in customer</div>
+        <div class="msg a">Your order of ground coffee is paid, and on its way.</div>
+        <div class="msg t">example only: this part is coming soon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="start">
+  <div class="wrap">
+    <h2>Your first pull request is a few hours away.</h2>
+    <p class="lead">Eight weeks from now, you will have built, shipped, run and fixed a real system, and you will be able to explain every part of it. Start in three steps.</p>
+    <ol class="start">
+      <li><h3>Create a GitHub account</h3><p>Free, at github.com, with your personal email. It becomes your public record as an engineer.</p></li>
+      <li><h3>Check your laptop</h3><p>A Windows laptop with 8 GB of memory. The handbook's first page checks it, and every tool, before you install anything.</p></li>
+      <li><h3>Open the engineering handbook</h3><p>Week 1 starts there: your tools, your repo, and your first pull request.</p></li>
+    </ol>
+    <div class="ctas">
+      <a class="btn go" href="https://github.com/gradsfoundry/engineering-handbook">Open the engineering handbook</a>
+      <a class="btn ghost" href="https://github.com/signup">Create a GitHub account</a>
+    </div>
+    <p class="feedback">Stuck, found a mistake, or have an idea? <a href="https://github.com/gradsfoundry/engineering-handbook/issues">Open an issue on the handbook</a>, or email <a href="mailto:admin.gradsfoundry@gmail.com">admin.gradsfoundry@gmail.com</a>.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span class="brand">Grads Foundry</span>
+    <a href="https://github.com/gradsfoundry">github.com/gradsfoundry</a>
+    <a href="https://github.com/gradsfoundry/engineering-handbook">Engineering handbook</a>
+    <a href="mailto:admin.gradsfoundry@gmail.com">admin.gradsfoundry@gmail.com</a>
+    <span>gradsfoundry.io · © 2026 Grads Foundry</span>
+  </div>
+</footer>
+
+<script>
+{
+  const C = { app: "#ed7100", data: "#c925d1", sec: "#dd344c", ops: "#e7157b", dev: "var(--deep)", ext: "#7d8998" };
+  const boxes = [
+    [190, 12, 130, 50, "Your repo", "GitHub", "dev"], [345, 12, 140, 50, "GitHub Actions", "test, build, push", "dev"], [510, 12, 140, 50, "Registry", "container images", "dev"],
+    [10, 140, 120, 60, "Customer", "browser", "ext"],
+    [190, 140, 200, 60, "Web shop", "nginx", "app"], [420, 140, 200, 60, "Keycloak", "sign-in, tokens", "sec"],
+    [190, 240, 200, 60, "Orders", "Python, FastAPI", "app"], [420, 240, 200, 60, "Payments", "Python, FastAPI", "app"],
+    [190, 340, 200, 60, "PostgreSQL", "orders data", "data"], [420, 340, 200, 60, "Observability", "Prometheus, Loki, Grafana", "ops"]
+  ];
+  const keys = [["app", "Containers"], ["data", "Database"], ["sec", "Security"], ["ops", "Observability"], ["dev", "Delivery pipeline"]];
+  document.getElementById("boxes").innerHTML = boxes.map(([x, y, w, h, t, s, c]) =>
+    `<rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="stroke:${C[c]}"/>` +
+    `<rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="${C[c]}"/>` +
+    `<text x="${x + w / 2 + 3}" y="${y + h / 2 - 3}" text-anchor="middle">${t}</text>` +
+    `<text class="small" x="${x + w / 2 + 3}" y="${y + h / 2 + 15}" text-anchor="middle">${s}</text>`).join("") +
+    keys.map(([c, t], i) => `<rect x="${[150, 244, 330, 414, 520][i]}" y="452" width="12" height="12" rx="3" fill="${C[c]}"/>` +
+      `<text class="key" x="${[150, 244, 330, 414, 520][i] + 18}" y="462">${t}</text>`).join("");
+}
+</script>
+</body>
+</html>
